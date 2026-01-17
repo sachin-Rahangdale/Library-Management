@@ -18,9 +18,11 @@ import java.util.Date;
 import java.util.List;
 
 @Service
-public class StudentServiceImpl implements StudentService {
+public class StudentServiceImpl {
+
     @Autowired
     StudentRepo studentRepo;
+
 // converting student data to studentresponsesto
     private StudentResponseDto mapToResponse(Student student){
         StudentResponseDto dto = new StudentResponseDto();
@@ -76,5 +78,14 @@ public class StudentServiceImpl implements StudentService {
         newStud.setMobNo(mobNo);
         Student updatedStup = studentRepo.save(newStud);
         return mapToResponse(updatedStup);
+    }
+
+    public String deleteById(int studId){
+        Student newStud = studentRepo.findById(studId)
+                .orElseThrow(()->
+                        new StudentNotFoundException
+                                (" student not found with id: "+ studId));
+        studentRepo.deleteById(newStud.getStudId());
+        return "Student deleted succesfully";
     }
 }

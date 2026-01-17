@@ -32,12 +32,19 @@ public class StudentController {
             return ResponseEntity.notFound().build();
         }
     }
+
     @GetMapping("/getAll")
     public ResponseEntity<List<StudentResponseDto>> findAll(){
         return ResponseEntity.ok(studentServiceimpl.findAll());
     }
+
     @PutMapping("/{studId}")
-    public ResponseEntity<StudentResponseDto> updateAll(@PathVariable int studId, @RequestParam String mobNo){
-        return ResponseEntity.ok(studentServiceimpl.findStudent(studId));
+    public ResponseEntity<StudentResponseDto> updateMobNoById(@PathVariable int studId, @RequestParam String mobNo){
+        return ResponseEntity.ok(studentServiceimpl.updateMobile(studId,mobNo));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteStudById(@PathVariable int studId){
+        return ResponseEntity.ok(studentServiceimpl.deleteById(studId));
     }
 }

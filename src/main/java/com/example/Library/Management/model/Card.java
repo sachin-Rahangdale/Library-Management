@@ -1,13 +1,17 @@
 package com.example.Library.Management.model;
 
 import com.example.Library.Management.Enums.Status;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
-@Entity
+@Entity// we will use Document on mongo
 @Table(name="card")
 public class Card {
     @Id
@@ -27,7 +31,20 @@ public class Card {
 
     @OneToOne//relationship
     @JoinColumn
+    @JsonIgnore
     Student student;
+
+    @OneToMany(mappedBy = "card")
+    @JsonManagedReference
+    private List<Transaction> issuedBook = new ArrayList<>();
+
+    public List<Transaction> getIssuedBook() {
+        return issuedBook;
+    }
+
+    public void setIssuedBook(List<Transaction> issuedBook) {
+        this.issuedBook = issuedBook;
+    }
 
     public Card() {
     }
