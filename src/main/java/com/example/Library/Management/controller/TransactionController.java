@@ -41,4 +41,12 @@ public class TransactionController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
+    @PutMapping("/submit/{cardId}/{bookId}")
+    public ResponseEntity<Transaction> submitBook(
+            @PathVariable int cardId,
+            @PathVariable int bookId) {
+
+        return ResponseEntity.ok(
+                transactionService.submitBook(cardId, bookId));
+    }
 }

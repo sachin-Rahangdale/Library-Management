@@ -1,10 +1,16 @@
 package com.example.Library.Management.repository;
 
+import com.example.Library.Management.Enums.TransactionStatus;
 import com.example.Library.Management.model.Transaction;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface TransactionRepo extends JpaRepository<Transaction,Integer> {
+    Optional<Transaction> findByBookIdAndCardIdAndTransactionStatus(
+            int bookId, int cardId, TransactionStatus status);
+
 
 }

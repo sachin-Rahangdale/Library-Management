@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TransactionService {
@@ -47,19 +48,16 @@ public class TransactionService {
         return transactionRepo.findAll();
     }
     //for book submit
-//    public Transaction submitBook(int bookId,int cardId){
-//        Book book = bookRepo.findById(bookId)
-//                .orElseThrow(()-> new BookNotFoundException("Book not found with Id"+bookId));
-//        Card card = cardRepo.findById(cardId)
-//                .orElseThrow(()->
-//                        new CardNotFoundException
-//                                ("card not found with Id "+cardId));
-//        Transaction trans = new Transaction();
-//        trans.setTransactionStatus(TransactionStatus.SUBMITTED);
-//        transactionRepo.save(trans);
-//        return trans;
-//
-//    }
+    public Transaction submitBook(int cardId, int bookId) {
 
+        Transaction transaction = transactionRepo
+                .findByBookIdAndCardIdAndTransactionStatus(
+                        bookId, cardId, TransactionStatus.ISSUED)
+                .orElseThrow(() ->
+                        new RuntimeException("No active issued transaction found"));
 
+        transaction.setTransactionStatus(TransactionStatus.SUBMITTED);
+
+        return transactionRepo.save(transaction);
+    }
 }
